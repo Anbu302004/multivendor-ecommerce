@@ -1,0 +1,28 @@
+<nav class="bg-white shadow-md px-6 py-4 flex items-center justify-between">
+  <a routerLink="/products" class="text-xl font-bold text-blue-600">KadaiConnect</a>
+
+  <div class="flex items-center gap-6">
+    <a routerLink="/products" class="text-gray-700 hover:text-blue-600">Products</a>
+
+    @if (isLoggedIn) {
+      @if (user?.role === 'buyer') {
+        <a routerLink="/cart" class="text-gray-700 hover:text-blue-600">Cart</a>
+        <a routerLink="/my-orders" class="text-gray-700 hover:text-blue-600">My Orders</a>
+      }
+
+      @if (user?.role === 'seller') {
+        <a routerLink="/seller/dashboard" class="text-gray-700 hover:text-blue-600">Dashboard</a>
+      }
+
+      @if (user?.role === 'admin') {
+        <a routerLink="/admin" class="text-gray-700 hover:text-blue-600">Admin</a>
+      }
+
+      <span class="text-sm text-gray-500">Hi, {{ user?.name }}</span>
+      <button (click)="logout()" class="text-red-500 hover:text-red-700">Logout</button>
+    } @else {
+      <a routerLink="/login" class="text-gray-700 hover:text-blue-600">Login</a>
+      <a routerLink="/register" class="text-gray-700 hover:text-blue-600">Register</a>
+    }
+  </div>
+</nav>

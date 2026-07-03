@@ -1,0 +1,25 @@
+<div class="min-h-screen bg-gray-50 p-6">
+  <h1 class="text-3xl font-bold mb-6 text-center">Our Products</h1>
+
+  @if (loading) {
+    <p class="text-center text-gray-500">Loading products...</p>
+  }
+
+  @if (error) {
+    <p class="text-center text-red-500">{{ error }}</p>
+  }
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    @for (product of products; track product._id) {
+      <a [routerLink]="['/products', product._id]" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition block">
+        <div class="h-40 bg-gray-200 rounded-md mb-3 flex items-center justify-center text-gray-400">
+          No Image
+        </div>
+        <h2 class="font-semibold text-lg">{{ product.name }}</h2>
+        <p class="text-sm text-gray-500 mb-2">{{ product.category }}</p>
+        <p class="text-blue-600 font-bold">₹{{ product.price }}</p>
+        <p class="text-xs text-gray-400">Sold by {{ product.sellerId?.name }}</p>
+      </a>
+    }
+  </div>
+</div>

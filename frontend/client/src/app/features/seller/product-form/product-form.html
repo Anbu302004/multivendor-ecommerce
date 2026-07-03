@@ -1,0 +1,46 @@
+<div class="min-h-screen bg-gray-50 p-6">
+  <div class="max-w-lg mx-auto bg-white rounded-lg shadow-md p-6">
+    <a routerLink="/seller/dashboard" class="text-sm text-blue-600 hover:underline mb-4 inline-block">← Back to Dashboard</a>
+
+    <h1 class="text-2xl font-bold mb-6">{{ isEdit ? 'Edit Product' : 'Add Product' }}</h1>
+
+    <form (ngSubmit)="onSubmit()" #productForm="ngForm">
+      <div class="mb-4">
+        <label class="block text-sm font-medium mb-1">Name</label>
+        <input [(ngModel)]="name" name="name" required class="w-full border border-gray-300 rounded-md px-3 py-2" />
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-medium mb-1">Description</label>
+        <textarea [(ngModel)]="description" name="description" class="w-full border border-gray-300 rounded-md px-3 py-2"></textarea>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-medium mb-1">Price</label>
+        <input type="number" [(ngModel)]="price" name="price" required class="w-full border border-gray-300 rounded-md px-3 py-2" />
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-medium mb-1">Stock</label>
+        <input type="number" [(ngModel)]="stock" name="stock" required class="w-full border border-gray-300 rounded-md px-3 py-2" />
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-medium mb-1">Category</label>
+        <input [(ngModel)]="category" name="category" class="w-full border border-gray-300 rounded-md px-3 py-2" />
+      </div>
+
+      @if (error) {
+        <p class="text-red-500 mb-3">{{ error }}</p>
+      }
+
+      <button
+        type="submit"
+        [disabled]="!productForm.valid || saving"
+        class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 disabled:opacity-50"
+      >
+        {{ saving ? 'Saving...' : 'Save Product' }}
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="min-h-screen bg-gray-50 p-6">
+  <h1 class="text-3xl font-bold mb-6 text-center">Your Cart</h1>
+
+  @if (cartItems.length === 0) {
+    <p class="text-center text-gray-500">Your cart is empty</p>
+  } @else {
+    <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-6">
+      @for (item of cartItems; track $index) {
+        <div class="flex justify-between items-center border-b py-3">
+          <div>
+            <p class="font-semibold">{{ item.name }}</p>
+            <p class="text-sm text-gray-500">₹{{ item.price }} × {{ item.quantity }}</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <p class="font-bold">₹{{ item.price * item.quantity }}</p>
+            <button (click)="removeItem($index)" class="text-red-500 hover:text-red-700 text-sm">Remove</button>
+          </div>
+        </div>
+      }
+
+      <div class="flex justify-between items-center mt-4 mb-6">
+        <p class="text-xl font-bold">Total</p>
+        <p class="text-xl font-bold text-blue-600">₹{{ total }}</p>
+      </div>
+
+      <h2 class="text-lg font-semibold mb-3">Shipping Address</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <input [(ngModel)]="street" placeholder="Street" class="border border-gray-300 rounded-md px-3 py-2" />
+        <input [(ngModel)]="city" placeholder="City" class="border border-gray-300 rounded-md px-3 py-2" />
+        <input [(ngModel)]="state" placeholder="State" class="border border-gray-300 rounded-md px-3 py-2" />
+        <input [(ngModel)]="pincode" placeholder="Pincode" class="border border-gray-300 rounded-md px-3 py-2" />
+        <input [(ngModel)]="phone" placeholder="Phone" class="border border-gray-300 rounded-md px-3 py-2 sm:col-span-2" />
+      </div>
+
+      @if (error) {
+        <p class="text-red-500 mb-3">{{ error }}</p>
+      }
+
+      <button
+        (click)="placeOrder()"
+        [disabled]="placing"
+        class="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700 disabled:opacity-50"
+      >
+        {{ placing ? 'Placing Order...' : 'Place Order' }}
+      </button>
+    </div>
+  }
+</div>

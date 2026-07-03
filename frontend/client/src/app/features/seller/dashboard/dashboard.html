@@ -1,0 +1,78 @@
+<div class="min-h-screen bg-gray-50 p-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold">Seller Dashboard</h1>
+      <a routerLink="/seller/product-form" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+        + Add Product
+      </a>
+    </div>
+
+    <div class="flex gap-4 mb-6 border-b">
+      <button
+        (click)="activeTab = 'products'"
+        class="px-4 py-2 font-medium"
+        [class.text-blue-600]="activeTab === 'products'"
+        [class.border-b-2]="activeTab === 'products'"
+        [class.border-blue-600]="activeTab === 'products'"
+      >
+        My Products
+      </button>
+      <button
+        (click)="activeTab = 'orders'"
+        class="px-4 py-2 font-medium"
+        [class.text-blue-600]="activeTab === 'orders'"
+        [class.border-b-2]="activeTab === 'orders'"
+        [class.border-blue-600]="activeTab === 'orders'"
+      >
+        Orders
+      </button>
+    </div>
+
+    @if (activeTab === 'products') {
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        @for (product of products; track product._id) {
+          <div class="bg-white rounded-lg shadow-md p-4">
+            <h3 class="font-semibold">{{ product.name }}</h3>
+            <p class="text-sm text-gray-500">{{ product.category }}</p>
+            <p class="text-blue-600 font-bold">₹{{ product.price }}</p>
+            <p class="text-xs text-gray-400 mb-3">Stock: {{ product.stock }}</p>
+            <div class="flex gap-2">
+              <a [routerLink]="['/seller/product-form', product._id]" class="text-sm text-blue-600 hover:underline">Edit</a>
+              <button (click)="deleteProduct(product._id)" class="text-sm text-red-500 hover:underline">Delete</button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab === 'orders') {
+      <div class="space-y-4">
+        @for (order of orders; track order._id) {
+          <div class="bg-white rounded-lg shadow-md p-5">
+            <div class="flex justify-between items-center mb-3">
+              <p class="text-sm text-gray-500">Order #{{ order._id.slice(-8) }}</p>
+              <select
+                [value]="order.status"
+                (change)="updateOrderStatus(order._id, $any($event.target).value)"
+                class="text-sm border border-gray-300 rounded-md px-2 py-1"
+              >
+                <option value="pending">Pending</option>
+                <option value="paid">Paid</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            @for (item of order.items; track item._id) {
+              <div class="flex justify-between text-sm py-1">
+                <span>{{ item.name }} × {{ item.quantity }}</span>
+                <span>₹{{ item.price * item.quantity }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

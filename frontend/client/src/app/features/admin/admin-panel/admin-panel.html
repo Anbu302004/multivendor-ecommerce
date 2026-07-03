@@ -1,0 +1,83 @@
+<div class="min-h-screen bg-gray-50 p-6">
+  <div class="max-w-5xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">Admin Panel</h1>
+
+    <div class="flex gap-4 mb-6 border-b">
+      <button (click)="switchTab('sellers')" class="px-4 py-2 font-medium"
+        [class.text-blue-600]="activeTab === 'sellers'" [class.border-b-2]="activeTab === 'sellers'" [class.border-blue-600]="activeTab === 'sellers'">
+        Pending Sellers
+      </button>
+      <button (click)="switchTab('users')" class="px-4 py-2 font-medium"
+        [class.text-blue-600]="activeTab === 'users'" [class.border-b-2]="activeTab === 'users'" [class.border-blue-600]="activeTab === 'users'">
+        All Users
+      </button>
+      <button (click)="switchTab('orders')" class="px-4 py-2 font-medium"
+        [class.text-blue-600]="activeTab === 'orders'" [class.border-b-2]="activeTab === 'orders'" [class.border-blue-600]="activeTab === 'orders'">
+        All Orders
+      </button>
+    </div>
+
+    @if (loading) {
+      <p class="text-center text-gray-500">Loading...</p>
+    }
+
+    @if (activeTab === 'sellers' && !loading) {
+      @if (pendingSellers.length === 0) {
+        <p class="text-center text-gray-500">No pending sellers</p>
+      }
+      <div class="space-y-3">
+        @for (seller of pendingSellers; track seller._id) {
+          <div class="bg-white rounded-lg shadow-md p-4 flex justify-between items-center">
+            <div>
+              <p class="font-semibold">{{ seller.name }}</p>
+              <p class="text-sm text-gray-500">{{ seller.email }}</p>
+            </div>
+            <div class="flex gap-2">
+              <button (click)="approve(seller._id)" class="bg-green-600 text-white px-3 py-1 rounded-md text-sm hover:bg-green-700">Approve</button>
+              <button (click)="reject(seller._id)" class="bg-red-600 text-white px-3 py-1 rounded-md text-sm hover:bg-red-700">Reject</button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab === 'users' && !loading) {
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="p-3 text-left">Name</th>
+              <th class="p-3 text-left">Email</th>
+              <th class="p-3 text-left">Role</th>
+              <th class="p-3 text-left">Approved</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of allUsers; track user._id) {
+              <tr class="border-t">
+                <td class="p-3">{{ user.name }}</td>
+                <td class="p-3">{{ user.email }}</td>
+                <td class="p-3">{{ user.role }}</td>
+                <td class="p-3">{{ user.approved ? 'Yes' : 'No' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @if (activeTab === 'orders' && !loading) {
+      <div class="space-y-3">
+        @for (order of allOrders; track order._id) {
+          <div class="bg-white rounded-lg shadow-md p-4">
+            <div class="flex justify-between mb-2">
+              <p class="text-sm text-gray-500">Order #{{ order._id.slice(-8) }}</p>
+              <span class="text-xs px-3 py-1 rounded-full bg-gray-100">{{ order.status }}</span>
+            </div>
+            <p class="font-bold text-blue-600">₹{{ order.totalAmount }}</p>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
